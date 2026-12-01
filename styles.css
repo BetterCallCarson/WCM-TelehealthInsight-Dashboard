@@ -1517,3 +1517,27 @@ html {
     min-width: min(100%, 70rem);
   }
 }
+
+.year-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.year-picker legend {
+  color: var(--secondary);
+  font-size: var(--label-size);
+}
+.toolbar .year-picker label {
+  display: inline-flex;
+  gap: 4px;
+  padding: 6px;
+  min-height: 44px;
+  align-items: center;
+  cursor: pointer;
+}
+.year-picker input {
+  accent-color: var(--accent);
+}

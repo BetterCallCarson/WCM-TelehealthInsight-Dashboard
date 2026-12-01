@@ -1539,6 +1539,30 @@ email: jic4015@med.cornell.edu */
         }
       }
 
+      .year-picker {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        border: 0;
+        padding: 0;
+        margin: 0;
+      }
+      .year-picker legend {
+        color: var(--secondary);
+        font-size: var(--label-size);
+      }
+      .toolbar .year-picker label {
+        display: inline-flex;
+        gap: 4px;
+        padding: 6px;
+        min-height: 44px;
+        align-items: center;
+        cursor: pointer;
+      }
+      .year-picker input {
+        accent-color: var(--accent);
+      }
+
       :root {
         --paper: #f4f6f7;
         --white: #fff;
@@ -1796,10 +1820,26 @@ email: jic4015@med.cornell.edu */
               </div>
             </div>
             <div class="toolbar">
-              <label
-                >Verified comparison year
-                <select id="acs-year"></select></label
-              ><label class="inline-label"
+              <fieldset class="year-picker">
+                <legend>Verified comparison year</legend>
+                <label
+                  ><input type="radio" name="acs-year" value="2024" checked />
+                  2024</label
+                >
+                <label
+                  ><input type="radio" name="acs-year" value="2023" />
+                  2023</label
+                >
+                <label
+                  ><input type="radio" name="acs-year" value="2022" />
+                  2022</label
+                >
+                <label
+                  ><input type="radio" name="acs-year" value="2021" />
+                  2021</label
+                >
+              </fieldset>
+              <label class="inline-label"
                 >Compare with
                 <select id="acs-measure">
                   <option value="broadband_pct">Broadband subscription</option>
@@ -32080,7 +32120,9 @@ email: jic4015@med.cornell.edu */
          * ACS/model validation would imply an analytical update that has not occurred.
          */
         function contextYear() {
-          return Number($('acs-year').value);
+          return Number(
+            document.querySelector('input[name="acs-year"]:checked').value,
+          );
         }
 
         function contextFor(abbr, year = Number(state.period.slice(0, 4))) {
@@ -32781,23 +32823,21 @@ email: jic4015@med.cornell.edu */
             .join('');
           // The live claims feed can advance beyond the years with verified ACS matches.
           const comparisonYears = [
-            ...Object.keys(cms.historicalContext),
-            '2024',
-          ]
-            .sort()
-            .reverse();
-          const comparisonYear = $('acs-year');
-          comparisonYear.innerHTML = comparisonYears
-            .map((year) => `<option>${esc(year)}</option>`)
-            .join('');
-          comparisonYear.addEventListener('change', () => {
-            renderScatter();
-            renderCmsModel();
-          });
+            ...document.querySelectorAll('input[name="acs-year"]'),
+          ];
+          for (const choice of comparisonYears) {
+            choice.addEventListener('change', () => {
+              renderScatter();
+              renderCmsModel();
+            });
+          }
           $('cms-period').addEventListener('change', (e) => {
             state.period = e.target.value;
             const year = state.period.slice(0, 4);
-            if (comparisonYears.includes(year)) comparisonYear.value = year;
+            const choice = comparisonYears.find(
+              (input) => input.value === year,
+            );
+            if (choice) choice.checked = true;
             renderCms();
           });
           $('cms-state').addEventListener('change', (e) =>

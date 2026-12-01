@@ -289,7 +289,7 @@ function renderCms() {
  * ACS/model validation would imply an analytical update that has not occurred.
  */
 function contextYear() {
-  return Number($('acs-year').value);
+  return Number(document.querySelector('input[name="acs-year"]:checked').value);
 }
 
 function contextFor(abbr, year = Number(state.period.slice(0, 4))) {
@@ -942,21 +942,20 @@ async function start() {
     )
     .join('');
   // The live claims feed can advance beyond the years with verified ACS matches.
-  const comparisonYears = [...Object.keys(cms.historicalContext), '2024']
-    .sort()
-    .reverse();
-  const comparisonYear = $('acs-year');
-  comparisonYear.innerHTML = comparisonYears
-    .map((year) => `<option>${esc(year)}</option>`)
-    .join('');
-  comparisonYear.addEventListener('change', () => {
-    renderScatter();
-    renderCmsModel();
-  });
+  const comparisonYears = [
+    ...document.querySelectorAll('input[name="acs-year"]'),
+  ];
+  for (const choice of comparisonYears) {
+    choice.addEventListener('change', () => {
+      renderScatter();
+      renderCmsModel();
+    });
+  }
   $('cms-period').addEventListener('change', (e) => {
     state.period = e.target.value;
     const year = state.period.slice(0, 4);
-    if (comparisonYears.includes(year)) comparisonYear.value = year;
+    const choice = comparisonYears.find((input) => input.value === year);
+    if (choice) choice.checked = true;
     renderCms();
   });
   $('cms-state').addEventListener('change', (e) => selectState(e.target.value));

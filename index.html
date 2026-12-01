@@ -244,10 +244,26 @@ email: jic4015@med.cornell.edu -->
               </div>
             </div>
             <div class="toolbar">
-              <label
-                >Verified comparison year
-                <select id="acs-year"></select></label
-              ><label class="inline-label"
+              <fieldset class="year-picker">
+                <legend>Verified comparison year</legend>
+                <label
+                  ><input type="radio" name="acs-year" value="2024" checked />
+                  2024</label
+                >
+                <label
+                  ><input type="radio" name="acs-year" value="2023" />
+                  2023</label
+                >
+                <label
+                  ><input type="radio" name="acs-year" value="2022" />
+                  2022</label
+                >
+                <label
+                  ><input type="radio" name="acs-year" value="2021" />
+                  2021</label
+                >
+              </fieldset>
+              <label class="inline-label"
                 >Compare with
                 <select id="acs-measure">
                   <option value="broadband_pct">Broadband subscription</option>
