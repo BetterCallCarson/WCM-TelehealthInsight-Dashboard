@@ -353,8 +353,8 @@ email: jic4015@med.cornell.edu -->
               <option value="insurance">Insurance coverage</option>
               <option value="age">Age group</option>
               <option value="education">Education</option>
-              <option value="health">Self-rated health</option>
               <option value="internet">Internet access</option>
+              <option value="health">Self-rated health</option>
             </select></label
           >
           <div id="nhis-trend-legend" class="chart-legend"></div>
@@ -366,6 +366,16 @@ email: jic4015@med.cornell.edu -->
           </details>
         </section>
         <section id="nhis-model" class="panel model-panel"></section>
+        <div class="interpretation">
+          <span class="eyebrow">Read this view as</span>
+          <p>
+            Self-reported phone or video appointments in the past 12 months among
+            <strong>U.S. noninstitutionalized adults</strong> (survey-weighted; missing
+            outcome responses excluded from the denominator). Insurance coverage is measured
+            at interview rather than across the full 12-month window; these estimates are
+            descriptive and cannot establish causation.
+          </p>
+        </div>
       </section>
       <section id="view-visits" class="view" hidden>
         <section class="panel">
@@ -483,10 +493,10 @@ email: jic4015@med.cornell.edu -->
       </section>
       <section id="view-quality" class="view" hidden>
         <div class="quality-intro">
-          <p class="serif-lead">Three sources, distinct populations</p>
+          <p class="serif-lead">Three sources, distinct populations, plus ACS state context</p>
           <p>
             The sources answer complementary questions and are not pooled into a
-            single telehealth rate. Optional live CMS updates are labelled
+            single telehealth rate. Optional live CMS updates are labeled
             separately in States & access.
           </p>
           <a class="primary-link" href="./documentation.html#data-quality"
@@ -524,7 +534,7 @@ email: jic4015@med.cornell.edu -->
                 scripts document how the estimates were produced. The dashboard
                 opens with a verified data snapshot. The CMS update button can
                 load current descriptive data into the session; these values are
-                labelled as not revalidated.
+                labeled as not revalidated.
               </p>
             </div>
           </div>
