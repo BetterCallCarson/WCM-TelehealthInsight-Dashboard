@@ -10,7 +10,12 @@ test('research guide renders its content and keeps source attribution private to
   const guide = new URL('../analysis/prediction/guide.html', import.meta.url);
   const html = await readFile(guide, 'utf8');
   const visibleMarkup = html.replace(/<!--[\s\S]*?-->/g, '');
-  assert.doesNotMatch(visibleMarkup, /Yao Yao|yay4008|&lt;!--\s*author:/i);
+  const outsideDirectory = visibleMarkup.replace(
+    /<section\b[^>]*\bid="lab-team"[^>]*>[\s\S]*?<\/section>/,
+    '',
+  );
+  assert.equal((visibleMarkup.match(/href="mailto:/g) || []).length, 5);
+  assert.doesNotMatch(outsideDirectory, /Yao Yao|yay4008|&lt;!--\s*author:/i);
   assert.match(visibleMarkup, /<pre><code>Rscript/);
   assert.match(visibleMarkup, /id="study-models-and-scoring"/);
   const hrefs = Array.from(html.matchAll(/\bhref="([^"]+)"/g), (m) => m[1]);

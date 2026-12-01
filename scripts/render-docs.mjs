@@ -281,6 +281,11 @@ const documentHtml = documents
   .join('\n');
 // Share the dashboard header so product identity and navigation stay consistent.
 const dashboard = await readFile(path.join(root, 'index.html'), 'utf8');
+// Reuse the footer directory so contact details have a single source.
+const teamCredit = dashboard.match(
+  /<span class="eyebrow">A research resource by[\s\S]*?<\/section>/,
+)?.[0];
+if (!teamCredit) throw new Error('Missing team directory in dashboard footer.');
 const headerMatch = dashboard.match(
   /<header class="site-header">[\s\S]*?<\/header>/,
 );
@@ -314,7 +319,7 @@ ${navigation}
 ${definitions.map((doc, index) => `<p class="snapshot-finding" data-finding-for="${doc.id}"${index ? ' hidden' : ''}>${doc.finding}</p>`).join('')}</section>
 <nav class="document-switcher" aria-label="Documentation sections"><a href="#data-quality" data-document="data-quality" aria-current="true">Data quality note</a><a href="#data-manual" data-document="data-manual">Data manual</a></nav>
 ${documentHtml}
-<footer><span>A research resource by <strong>CHERY LAB</strong></span><span>Sources retrieved November 11, 2026</span><a href="./">Explore the dashboard ↗</a></footer>
+<footer><div>${teamCredit}</div><span>Sources retrieved November 11, 2026</span><a href="./">Explore the dashboard ↗</a></footer>
 </main>
 </body></html>`;
 if (/href="[^"]*README\.md/i.test(html)) {
@@ -357,7 +362,7 @@ ${credit}
 <body class="documentation-page"><a class="skip" href="#main">Skip to guide</a>${guideNav}
 <main id="main">${credit}<div class="hero"><a class="eyebrow" href="../../validation.html">Model validation</a><h1>${guideTitle}</h1><p class="edition">Verified snapshot · NHIS 2024–2025</p>${credit}<p class="snapshot-finding">The primary model achieved an unweighted AUROC of 0.717 in the 2025 survey. Its average predicted use was 25.62%, compared with 26.26% observed among eligible adults after survey weighting.</p></div>
 ${credit}<div class="document-layout"><aside class="document-contents"><details><summary>On this page</summary><nav aria-label="Guide contents">${guide.headings.map((h) => `<a href="#${h.id}">${inline(h.label)}</a>`).join('')}</nav></details></aside><article class="document-body">${guide.html}</article></div>
-<footer><span>A research resource by <strong>CHERY LAB</strong></span><a href="../../validation.html">Back to model validation</a></footer></main></body></html>`;
+<footer><div>${teamCredit}</div><a href="../../validation.html">Back to model validation</a></footer></main></body></html>`;
 await writeFile(
   path.join(studyDir, 'guide.html'),
   await format(guideHtml, {...formattingOptions, filepath: 'guide.html'}),

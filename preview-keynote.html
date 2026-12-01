@@ -1563,6 +1563,62 @@ email: jic4015@med.cornell.edu */
         accent-color: var(--accent);
       }
 
+      .team-trigger {
+        font: inherit;
+        font-weight: 600;
+        color: var(--accent);
+        padding: 0.4em 0;
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+      }
+      #lab-team {
+        width: min(23rem, calc(100% - 2rem));
+        max-height: 85vh;
+        overflow: auto;
+        margin: auto;
+        padding: 1.25rem;
+        background: white;
+        border: 1px solid var(--line);
+        border-top: 3px solid var(--accent);
+        border-radius: 6px;
+        box-shadow: 0 12px 48px #0002;
+      }
+      #lab-team::backdrop {
+        background: #0003;
+      }
+      #lab-team header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      #lab-team h2 {
+        margin: 0;
+        font-size: 1.5rem;
+      }
+      #lab-team header button {
+        font-size: 1.5rem;
+        min-width: 44px;
+        min-height: 44px;
+      }
+      #lab-team ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      #lab-team li {
+        border-top: 1px solid var(--line);
+        padding: 0.5rem 0;
+      }
+      #lab-team strong,
+      #lab-team a {
+        display: block;
+      }
+      #lab-team a {
+        color: var(--accent);
+        text-decoration: underline;
+        overflow-wrap: anywhere;
+      }
+
       :root {
         --paper: #f4f6f7;
         --white: #fff;
@@ -2184,10 +2240,55 @@ email: jic4015@med.cornell.edu */
             </svg>
           </span>
           <div>
-            <span class="eyebrow">A research resource by</span
-            ><span class="brand-name"
-              >&nbsp;CHERY <span class="brand-lab">LAB</span></span
-            >
+            <span class="eyebrow">A research resource by</span>
+            <button type="button" class="team-trigger" popovertarget="lab-team">
+              CHERY LAB
+            </button>
+            <section popover id="lab-team" aria-labelledby="lab-heading">
+              <header>
+                <h2 id="lab-heading">CHERY Lab team</h2>
+                <button
+                  type="button"
+                  popovertarget="lab-team"
+                  popovertargetaction="hide"
+                  aria-label="Close team directory"
+                >
+                  ×
+                </button>
+              </header>
+              <ul>
+                <li>
+                  <strong>Jiajun Carson Chen</strong
+                  ><a href="mailto:jic4015@med.cornell.edu"
+                    >jic4015@med.cornell.edu</a
+                  >
+                </li>
+                <li>
+                  <strong>Yimeng Du</strong
+                  ><a href="mailto:yid4008@med.cornell.edu"
+                    >yid4008@med.cornell.edu</a
+                  >
+                </li>
+                <li>
+                  <strong>Ruining Wang</strong
+                  ><a href="mailto:ruw4012@med.cornell.edu"
+                    >ruw4012@med.cornell.edu</a
+                  >
+                </li>
+                <li>
+                  <strong>Hao Chen</strong
+                  ><a href="mailto:hac4026@med.cornell.edu"
+                    >hac4026@med.cornell.edu</a
+                  >
+                </li>
+                <li>
+                  <strong>Yao Yao</strong
+                  ><a href="mailto:yay4008@med.cornell.edu"
+                    >yay4008@med.cornell.edu</a
+                  >
+                </li>
+              </ul>
+            </section>
           </div>
         </div>
         <a href="#quality">About the data ↗</a>
