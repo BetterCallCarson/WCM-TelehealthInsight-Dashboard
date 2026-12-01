@@ -127,8 +127,8 @@ email: jic4015@med.cornell.edu -->
         <p id="cms-live-note" class="live-note" hidden>
           <strong>Live CMS data · not revalidated</strong> The map, table,
           summary counts, trend chart, and annual comparisons use data fetched
-          in this session. The 2024 state comparisons and adjusted model below
-          retain the verified snapshot.
+          in this session. The state comparisons and adjusted model below retain
+          the verified snapshot.
         </p>
         <section class="panel map-panel">
           <div class="section-heading">
@@ -243,13 +243,18 @@ email: jic4015@med.cornell.edu -->
                 <h2>State context and telehealth use</h2>
               </div>
             </div>
-            <label class="inline-label"
-              >Compare with
-              <select id="acs-measure">
-                <option value="broadband_pct">Broadband subscription</option>
-                <option value="income">Median household income</option>
-              </select></label
-            >
+            <div class="toolbar">
+              <label
+                >Verified comparison year
+                <select id="acs-year"></select></label
+              ><label class="inline-label"
+                >Compare with
+                <select id="acs-measure">
+                  <option value="broadband_pct">Broadband subscription</option>
+                  <option value="income">Median household income</option>
+                </select></label
+              >
+            </div>
             <div id="scatter-chart" class="chart"></div>
             <p class="caption" id="scatter-caption">
               State-level association is descriptive; it cannot establish

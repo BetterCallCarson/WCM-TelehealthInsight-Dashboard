@@ -289,13 +289,12 @@ function renderCms() {
  * ACS/model validation would imply an analytical update that has not occurred.
  */
 function contextYear() {
-  return Number(state.period.slice(0, 4));
+  return Number($('acs-year').value);
 }
 
-function contextFor(abbr) {
-  if (contextYear() === 2024)
-    return cms.states.find((s) => s.abbr === abbr)?.acs2024;
-  return cms.historicalContext[contextYear()]?.states[abbr];
+function contextFor(abbr, year = Number(state.period.slice(0, 4))) {
+  if (year === 2024) return cms.states.find((s) => s.abbr === abbr)?.acs2024;
+  return cms.historicalContext[year]?.states[abbr];
 }
 
 function annualAssociations() {
@@ -319,8 +318,8 @@ function renderScatter() {
     name: s.name,
     abbr: s.abbr,
     x: income
-      ? contextFor(s.abbr)?.medianIncome
-      : contextFor(s.abbr)?.broadbandPct,
+      ? contextFor(s.abbr, year)?.medianIncome
+      : contextFor(s.abbr, year)?.broadbandPct,
     y: s.annual.find((r) => r.year === year)?.telehealthPct,
   }));
   $('scatter-chart').innerHTML = scatterChart(points, {
@@ -942,8 +941,22 @@ async function start() {
         `<option value="${esc(g.insurance)}">${g.insurance === 'All' ? 'All insurance groups' : esc(g.insurance)}</option>`,
     )
     .join('');
+  // The live claims feed can advance beyond the years with verified ACS matches.
+  const comparisonYears = [...Object.keys(cms.historicalContext), '2024']
+    .sort()
+    .reverse();
+  const comparisonYear = $('acs-year');
+  comparisonYear.innerHTML = comparisonYears
+    .map((year) => `<option>${esc(year)}</option>`)
+    .join('');
+  comparisonYear.addEventListener('change', () => {
+    renderScatter();
+    renderCmsModel();
+  });
   $('cms-period').addEventListener('change', (e) => {
     state.period = e.target.value;
+    const year = state.period.slice(0, 4);
+    if (comparisonYears.includes(year)) comparisonYear.value = year;
     renderCms();
   });
   $('cms-state').addEventListener('change', (e) => selectState(e.target.value));

@@ -1679,8 +1679,8 @@ email: jic4015@med.cornell.edu */
         <p id="cms-live-note" class="live-note" hidden>
           <strong>Live CMS data · not revalidated</strong> The map, table,
           summary counts, trend chart, and annual comparisons use data fetched
-          in this session. The 2024 state comparisons and adjusted model below
-          retain the verified snapshot.
+          in this session. The state comparisons and adjusted model below retain
+          the verified snapshot.
         </p>
         <section class="panel map-panel">
           <div class="section-heading">
@@ -1795,13 +1795,18 @@ email: jic4015@med.cornell.edu */
                 <h2>State context and telehealth use</h2>
               </div>
             </div>
-            <label class="inline-label"
-              >Compare with
-              <select id="acs-measure">
-                <option value="broadband_pct">Broadband subscription</option>
-                <option value="income">Median household income</option>
-              </select></label
-            >
+            <div class="toolbar">
+              <label
+                >Verified comparison year
+                <select id="acs-year"></select></label
+              ><label class="inline-label"
+                >Compare with
+                <select id="acs-measure">
+                  <option value="broadband_pct">Broadband subscription</option>
+                  <option value="income">Median household income</option>
+                </select></label
+              >
+            </div>
             <div id="scatter-chart" class="chart"></div>
             <p class="caption" id="scatter-caption">
               State-level association is descriptive; it cannot establish
@@ -1905,8 +1910,8 @@ email: jic4015@med.cornell.edu */
               <option value="insurance">Insurance coverage</option>
               <option value="age">Age group</option>
               <option value="education">Education</option>
-              <option value="health">Self-rated health</option>
               <option value="internet">Internet access</option>
+              <option value="health">Self-rated health</option>
             </select></label
           >
           <div id="nhis-trend-legend" class="chart-legend"></div>
@@ -1918,6 +1923,18 @@ email: jic4015@med.cornell.edu */
           </details>
         </section>
         <section id="nhis-model" class="panel model-panel"></section>
+        <div class="interpretation">
+          <span class="eyebrow">Read this view as</span>
+          <p>
+            Self-reported phone or video appointments in the past 12 months
+            among
+            <strong>U.S. noninstitutionalized adults</strong> (survey-weighted;
+            missing outcome responses excluded from the denominator). Insurance
+            coverage is measured at interview rather than across the full
+            12-month window; these estimates are descriptive and cannot
+            establish causation.
+          </p>
+        </div>
       </section>
       <section id="view-visits" class="view" hidden>
         <section class="panel">
@@ -2035,10 +2052,12 @@ email: jic4015@med.cornell.edu */
       </section>
       <section id="view-quality" class="view" hidden>
         <div class="quality-intro">
-          <p class="serif-lead">Three sources, distinct populations</p>
+          <p class="serif-lead">
+            Three sources, distinct populations, plus ACS state context
+          </p>
           <p>
             The sources answer complementary questions and are not pooled into a
-            single telehealth rate. Optional live CMS updates are labelled
+            single telehealth rate. Optional live CMS updates are labeled
             separately in States & access.
           </p>
           <a class="primary-link" href="./documentation.html#data-quality"
@@ -2076,7 +2095,7 @@ email: jic4015@med.cornell.edu */
                 scripts document how the estimates were produced. The dashboard
                 opens with a verified data snapshot. The CMS update button can
                 load current descriptive data into the session; these values are
-                labelled as not revalidated.
+                labeled as not revalidated.
               </p>
             </div>
           </div>
@@ -32061,13 +32080,13 @@ email: jic4015@med.cornell.edu */
          * ACS/model validation would imply an analytical update that has not occurred.
          */
         function contextYear() {
-          return Number(state.period.slice(0, 4));
+          return Number($('acs-year').value);
         }
 
-        function contextFor(abbr) {
-          if (contextYear() === 2024)
+        function contextFor(abbr, year = Number(state.period.slice(0, 4))) {
+          if (year === 2024)
             return cms.states.find((s) => s.abbr === abbr)?.acs2024;
-          return cms.historicalContext[contextYear()]?.states[abbr];
+          return cms.historicalContext[year]?.states[abbr];
         }
 
         function annualAssociations() {
@@ -32091,8 +32110,8 @@ email: jic4015@med.cornell.edu */
             name: s.name,
             abbr: s.abbr,
             x: income
-              ? contextFor(s.abbr)?.medianIncome
-              : contextFor(s.abbr)?.broadbandPct,
+              ? contextFor(s.abbr, year)?.medianIncome
+              : contextFor(s.abbr, year)?.broadbandPct,
             y: s.annual.find((r) => r.year === year)?.telehealthPct,
           }));
           $('scatter-chart').innerHTML = scatterChart(points, {
@@ -32760,8 +32779,25 @@ email: jic4015@med.cornell.edu */
                 `<option value="${esc(g.insurance)}">${g.insurance === 'All' ? 'All insurance groups' : esc(g.insurance)}</option>`,
             )
             .join('');
+          // The live claims feed can advance beyond the years with verified ACS matches.
+          const comparisonYears = [
+            ...Object.keys(cms.historicalContext),
+            '2024',
+          ]
+            .sort()
+            .reverse();
+          const comparisonYear = $('acs-year');
+          comparisonYear.innerHTML = comparisonYears
+            .map((year) => `<option>${esc(year)}</option>`)
+            .join('');
+          comparisonYear.addEventListener('change', () => {
+            renderScatter();
+            renderCmsModel();
+          });
           $('cms-period').addEventListener('change', (e) => {
             state.period = e.target.value;
+            const year = state.period.slice(0, 4);
+            if (comparisonYears.includes(year)) comparisonYear.value = year;
             renderCms();
           });
           $('cms-state').addEventListener('change', (e) =>
